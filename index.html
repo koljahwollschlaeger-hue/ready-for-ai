@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ready for AI: Wie bereit ist Ihr Unternehmen für KI?</title>
+<meta name="description" content="12 Fragen in eigenen Worten, ein Score von 0 bis 100 und eine Checkliste als PDF.">
+<meta name="theme-color" content="#F9F7EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='7' width='32' height='18' rx='9' fill='%2396CBE4'/%3E%3Cpath d='M9 16l5 5 9-10' fill='none' stroke='%2314243A' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Bricolage;src:url(assets/schrift-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Bricolage;src:url(assets/schrift-700.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Farben: hier anpassen */
+:root{--papier:#F9F7EA;--punkt:#DEDBC8;--tinte:#14243A;--leise:#526073;--blau:#BDDCEB;--blau-tief:#1F6388;--rosa:#F8D3DE;--linie:#8D97A3;--weiss:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tinte);background:var(--papier) radial-gradient(circle,var(--punkt) 1px,transparent 1.4px) 0 0/24px 24px;font:400 1.0625rem/1.5 Bricolage,system-ui,sans-serif;min-height:100svh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+header,main,footer{width:100%;max-width:40rem;margin:0 auto;padding-inline:20px}
+header{padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px}
+.marke{font-weight:700;font-size:1.125rem}
+main{flex:1;padding-block:20px 40px}
+footer{padding-block:16px calc(16px + env(safe-area-inset-bottom));font-size:.9rem;color:var(--leise)}
+a{color:var(--blau-tief)}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,10vw,3.5rem);letter-spacing:-.025em;line-height:1.05}
+h2{font-size:1.5rem}
+h1:focus,h2:focus{outline:none}
+p{margin:0}
+.marker{background:var(--blau);border-radius:999px;padding:.12em .65em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.marker.rosa{background:var(--rosa)}
+#start{padding-top:7vh}
+#start p{font-size:1.2rem;margin:24px 0 32px;max-width:32rem}
+#start .tipp{font-size:1.0625rem;color:var(--leise);margin-top:-14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.haupt{background:var(--tinte);color:#fff;border:0;border-radius:12px;padding:15px 26px;font-weight:700;min-height:52px}
+.haupt:hover{background:#26405F}
+.neben{background:none;border:0;padding:12px 4px;min-height:48px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blau-tief);outline-offset:3px}
+.fortschritt{display:flex;gap:3px;margin-bottom:26px}
+.fortschritt i{flex:1;height:7px;border-radius:4px;background:var(--punkt)}
+.fortschritt i.da{background:var(--blau-tief)}
+#thema{font-size:1.4rem;font-weight:700;line-height:1.5}
+#frage{margin:12px 0 22px;font-size:1.125rem}
+.feld{display:block;margin-bottom:18px}
+.feld span{display:block;font-weight:700;margin-bottom:6px}
+.feld small{font-weight:400;color:var(--leise);font-size:.95rem;display:block}
+textarea,input[type=text]{width:100%;font:inherit;color:inherit;background:var(--weiss);border:1.5px solid var(--linie);border-radius:10px;padding:12px 14px}
+textarea{min-height:170px;resize:vertical;field-sizing:content;display:block}
+.hinweis{font-size:.95rem;color:var(--leise);margin-bottom:16px}
+.fehler{background:var(--rosa);border-radius:10px;padding:12px 16px;margin-bottom:16px}
+.leiste{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#laden{padding-top:16vh;text-align:center}
+#laden p{margin-top:14px;color:var(--leise)}
+.strich{height:16px;border-radius:8px;width:220px;margin:0 auto 28px;background:var(--blau);transform-origin:left;animation:strich 1.8s ease-in-out infinite}
+@keyframes strich{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+#ergebnis section{margin-top:44px}
+#ergebnis h1{font-size:clamp(1.9rem,8vw,2.6rem)}
+.kopf{color:var(--leise);margin:12px 0 22px}
+#ergebnis h2{margin-bottom:16px}
+h3{font-size:1.0625rem;margin:22px 0 8px}
+.aufgabe{display:flex;gap:14px;padding:14px 0;border-bottom:1.5px solid var(--punkt);cursor:pointer}
+.aufgabe input{width:26px;height:26px;margin:0;flex:none;accent-color:var(--blau-tief)}
+.aufgabe b{display:block;line-height:1.35}
+.aufgabe small{font-size:.97rem;color:var(--leise);display:block;margin-top:3px}
+.aufgabe:has(:checked) b{text-decoration:line-through;text-decoration-thickness:2px}
+#ergebnis ul{margin:0;padding-left:1.2em}
+#ergebnis li{margin-bottom:6px}
+.bereich{padding:10px 0;border-bottom:1.5px solid var(--punkt);break-inside:avoid}
+.balken{display:grid;grid-template-columns:8.6rem 1fr 3.4rem;gap:10px;align-items:center;font-weight:700}
+.balken div{height:12px;border-radius:6px;background:var(--punkt);overflow:hidden}
+.balken div i{display:block;height:100%;background:var(--blau-tief);border-radius:6px}
+.balken span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bereich p{font-size:.97rem;color:var(--leise);margin-top:3px}
+.score{background:var(--weiss);border:2px solid var(--tinte);border-radius:18px;padding:24px 22px}
+.zahl{font-weight:700;font-size:5.5rem;line-height:1;letter-spacing:-.04em}
+.zahl small{font-size:1.25rem;letter-spacing:0;font-weight:400;margin-left:8px}
+.skala{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:20px 0 16px;font-size:.88rem;text-align:center;line-height:1.2}
+.skala span{padding:9px 2px;border-radius:8px;background:#EEECDD}
+.skala .hier{background:var(--blau);font-weight:700}
+.offen{background:var(--rosa);border-radius:10px;padding:10px 14px;margin-top:14px}
+.ende{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+@media(prefers-reduced-motion:reduce){.strich{animation:none}}
+@media print{body{background:#fff}.nd,header,footer{display:none!important}main{max-width:none;padding:0}.aufgabe,.score,.balken{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><span class="marke">Ready for AI</span><span id="stand" aria-live="polite"></span></header>
+<main>
+  <div id="start">
+    <h1>Wie bereit ist Ihr Unternehmen für KI?</h1>
+    <p>Beantworten Sie 12 Fragen in Ihren eigenen Worten. Danach erhalten Sie eine Checkliste, eine Auswertung und Ihren Score von 0 bis 100 als PDF. Ohne Anmeldung, ohne E&#8209;Mail&#8209;Adresse.</p>
+    <p class="tipp">Am besten antwortet jemand, der Strategie, Budget und Datenschutz im Unternehmen kennt.</p>
+    <button class="haupt" id="los">Check starten</button>
+  </div>
+
+  <form id="formular" hidden novalidate>
+    <div class="fortschritt" id="fortschritt" aria-hidden="true"></div>
+    <h2 id="thema" tabindex="-1"></h2>
+    <p id="frage"></p>
+    <div id="felder"></div>
+    <p class="fehler" id="fehler" role="alert" hidden></p>
+    <p class="hinweis" id="hinweis" hidden>Ihre Antworten werden zur Auswertung über unseren Server an die Claude API von Anthropic (USA) gesendet. Bitte tragen Sie keine Personennamen oder vertraulichen Daten ein. <a href="rechtliches.html#datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>
+    <div class="leiste">
+      <button type="button" class="neben" id="zurueck">Zurück</button>
+      <button class="haupt" id="weiter">Weiter</button>
+    </div>
+  </form>
+
+  <div id="laden" hidden role="status">
+    <div class="strich"></div>
+    <h2>Ihre Auswertung entsteht</h2>
+    <p>Jede Antwort wird einzeln bewertet. Das kann bis zu einer Minute dauern.</p>
+  </div>
+
+  <div id="ergebnis" hidden>
+    <h1 tabindex="-1" id="e-titel">Ihr Ergebnis</h1>
+    <p class="kopf" id="e-kopf"></p>
+    <button class="haupt nd pdf">PDF herunterladen</button>
+    <section><h2><span class="marker">Checkliste</span></h2><div id="e-liste"></div></section>
+    <section><h2><span class="marker">Auswertung</span></h2><p id="e-text"></p>
+      <div id="e-stark"><h3>Das läuft schon gut</h3><ul></ul></div>
+      <div id="e-luecke"><h3>Hier ist noch Arbeit nötig</h3><ul></ul></div>
+      <h3>So haben wir Ihre Antworten gewertet</h3><div id="e-bereiche"></div>
+    </section>
+    <section><h2><span class="marker rosa">Ihr Score</span></h2>
+      <div class="score"><div class="zahl"><span id="e-score"></span><small id="e-von">von 100</small></div>
+      <div class="skala" id="e-skala"></div><p id="e-stufe"></p><p id="e-offen" class="offen"></p></div>
+    </section>
+    <div class="ende nd"><button class="haupt pdf">PDF herunterladen</button><button class="neben" id="neu">Neu starten</button></div>
+    <p class="hinweis" style="margin-top:28px">Diese Einschätzung beruht auf Ihren eigenen Angaben und wurde von einer KI bewertet, die Fehler machen kann. Sie ersetzt keine Rechts- oder Datenschutzberatung.</p>
+  </div>
+</main>
+<footer class="nd"><a href="rechtliches.html">Impressum und Datenschutz</a></footer>
+
+<script src="fragen.js"></script>
+<script src="assets/jspdf.umd.min.js" defer></script>
+<script>
+const { FRAGEN, STUFEN, ZEITEN, gueltig, offenText, MAX_TEXT } = ReadyForAI;
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, klasse) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (klasse) e.className = klasse; return e; };
+const SPEICHER = "ready-for-ai";
+let schritt = 0, antworten = {}, firma = "", erg = null, bericht = null;
+
+// Antworten und Ergebnis bleiben bis zum Schließen des Tabs erhalten, auch beim Neuladen
+try { const s = JSON.parse(sessionStorage.getItem(SPEICHER)); if (s) { ({ antworten, schritt, firma, bericht } = s); $("los").textContent = bericht ? "Ergebnis ansehen" : "Check fortsetzen"; } } catch {}
+const merke = () => { try { sessionStorage.setItem(SPEICHER, JSON.stringify({ antworten, schritt, firma, bericht })); } catch {} };
+const vergiss = () => { try { sessionStorage.removeItem(SPEICHER); } catch {} };
+
+function zeige(id) {
+  for (const s of ["start", "formular", "laden", "ergebnis"]) $(s).hidden = s !== id;
+  if (id !== "formular") $("stand").textContent = "";
+  scrollTo(0, 0);
+}
+function feld(titel, zusatz, tag, name, wert, max) {
+  const l = el("label", null, "feld"), s = el("span", titel); if (zusatz) s.append(el("small", zusatz));
+  const i = el(tag); if (tag === "input") i.type = "text";
+  Object.assign(i, { name, maxLength: max, value: wert || "" }); l.append(s, i); return l;
+}
+function zeigeFrage(fokus) {
+  const f = FRAGEN[schritt], F = $("felder");
+  zeige("formular");
+  $("stand").textContent = `Frage ${schritt + 1} von ${FRAGEN.length}`;
+  $("fortschritt").replaceChildren(...FRAGEN.map((_, i) => el("i", null, i <= schritt ? "da" : "")));
+  $("thema").replaceChildren(el("span", f.thema, "marker"));
+  $("frage").textContent = f.frage;
+  F.replaceChildren();
+  if (schritt === 0) F.append(feld("Firmenname (optional)", "Erscheint nur auf Ihrem PDF", "input", "firma", firma, 80));
+  F.append(feld("Ihre Antwort", f.hilfe, "textarea", "antwort", antworten[f.id], MAX_TEXT));
+  if (schritt === 0) F.append(el("p", "Stichworte genügen. Je genauer Ihre Angaben, desto genauer die Auswertung. Tipp: Über das Mikrofon Ihrer Handytastatur können Sie Antworten auch einsprechen.", "hinweis"));
+  $("fehler").hidden = true;
+  const letzte = schritt === FRAGEN.length - 1;
+  $("hinweis").hidden = !letzte;
+  $("weiter").textContent = letzte ? "Auswertung erstellen" : "Weiter";
+  if (fokus !== false) $("thema").focus({ preventScroll: true });
+}
+function lies() {
+  const d = new FormData($("formular")), neu = d.get("antwort").trim();
+  if (schritt === 0) firma = d.get("firma").trim();
+  if (antworten[FRAGEN[schritt].id] !== neu) bericht = null;
+  antworten[FRAGEN[schritt].id] = neu;
+  merke();
+}
+$("felder").addEventListener("input", () => { $("fehler").hidden = true; lies(); });
+$("los").onclick = () => (bericht ? zeigeErgebnis() : zeigeFrage());
+$("zurueck").onclick = () => { lies(); if (schritt === 0) return zeige("start"); schritt--; merke(); zeigeFrage(); };
+$("formular").onsubmit = (e) => {
+  e.preventDefault(); lies();
+  if (!gueltig(antworten[FRAGEN[schritt].id])) {
+    $("fehler").textContent = "Bitte schreiben Sie eine kurze Antwort. Auch „weiß ich nicht“ ist möglich.";
+    $("fehler").hidden = false; return;
+  }
+  if (schritt < FRAGEN.length - 1) { schritt++; merke(); zeigeFrage(); } else werteAus();
+};
+
+async function werteAus() {
+  // Springt zur ersten offenen Frage, falls doch eine fehlt
+  const offen = FRAGEN.findIndex((f) => !gueltig(antworten[f.id]));
+  if (offen >= 0) { schritt = offen; return zeigeFrage(); }
+  zeige("laden");
+  let status = 0;
+  try {
+    const r = await fetch("api/auswerten", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ antworten }), signal: AbortSignal.timeout(58000)
+    });
+    status = r.status;
+    if (!r.ok) throw new Error(status);
+    const b = await r.json();
+    if (!b.checkliste?.length || !b.ergebnis) throw new Error("leer");
+    b.checkliste = ZEITEN.flatMap((z) => b.checkliste.filter((c) => c.zeitrahmen === z));
+    b.datum = new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+    bericht = b; merke(); zeigeErgebnis();
+  } catch (e) {
+    console.error(e);
+    zeigeFrage();
+    $("fehler").textContent = status === 429
+      ? "Von Ihrem Anschluss kamen gerade viele Auswertungen. Ihre Antworten sind noch da. Bitte versuchen Sie es in einer Stunde erneut und lassen Sie diesen Tab offen."
+      : "Die Auswertung hat nicht geklappt. Ihre Antworten sind noch da. Bitte tippen Sie noch einmal auf „Auswertung erstellen“.";
+    $("fehler").hidden = false; $("fehler").scrollIntoView({ block: "center" });
+  }
+}
+function zeigeErgebnis() {
+  erg = bericht.ergebnis;
+  $("e-kopf").textContent = [firma, bericht.datum].filter(Boolean).join(", ");
+  $("e-liste").replaceChildren(...ZEITEN.flatMap((z) => {
+    const teil = bericht.checkliste.filter((c) => c.zeitrahmen === z);
+    return teil.length ? [el("h3", z), ...teil.map((c) => {
+      const l = el("label", null, "aufgabe"), i = el("input"), d = el("div");
+      i.type = "checkbox"; i.checked = !!c.erledigt; i.onchange = () => { c.erledigt = i.checked; merke(); };
+      d.append(el("b", c.aufgabe), el("small", c.warum)); l.append(i, d); return l;
+    })] : [];
+  }));
+  $("e-text").textContent = bericht.kurzauswertung;
+  for (const [id, liste] of [["e-stark", bericht.staerken], ["e-luecke", bericht.luecken]]) {
+    $(id).hidden = !liste.length;
+    $(id).querySelector("ul").replaceChildren(...liste.map((t) => el("li", t)));
+  }
+  $("e-bereiche").replaceChildren(...erg.bereiche.map((b) => {
+    const z = el("div", null, "balken"), d = el("div"), i = el("i"); i.style.width = b.anteil * 100 + "%";
+    d.append(i); z.append(el("span", b.name), d, el("span", b.offen ? "offen" : Math.round(b.anteil * 100) + " %"));
+    const w = el("div", null, "bereich"); w.append(z, el("p", b.begruendung)); return w;
+  }));
+  $("e-score").textContent = erg.score ?? "Offen"; $("e-von").hidden = $("e-skala").hidden = erg.score === null;
+  $("e-skala").replaceChildren(...STUFEN.map((s) => el("span", s.name, s.name === erg.stufe ? "hier" : "")));
+  $("e-stufe").textContent = erg.stufentext;
+  $("e-offen").textContent = offenText(erg.offen); $("e-offen").hidden = !erg.offen.length;
+  zeige("ergebnis"); $("e-titel").focus({ preventScroll: true });
+}
+$("neu").onclick = () => { if (confirm("Alle Antworten löschen und neu beginnen?")) { antworten = {}; schritt = 0; firma = ""; bericht = null; vergiss(); $("los").textContent = "Check starten"; zeige("start"); } };
+
+/* PDF: Checkliste, dann Auswertung, am Ende der Score */
+function bauePdf() {
+  const doc = new jspdf.jsPDF({ unit: "mm", format: "a4" });
+  const L = 20, B = 170, UNTEN = 274, tinte = [20, 36, 58], leise = [82, 96, 115], blau = [189, 220, 235], rosa = [248, 211, 222], tief = [31, 99, 136], grau = [226, 224, 210];
+  let y = 24;
+  // Die Standardschrift im PDF kennt nur westeuropäische Zeichen
+  const rein = (t) => String(t).replace(/[\u2010\u2011\u2212]/g, "-").replace(/[\u00a0\u202f\u2009]/g, " ").replace(/[^\n\x20-\x7e\u00a1-\u00ff€„“”‚‘’–—…•]/g, "");
+  const stil = (gr, fett, farbe) => { doc.setFont("helvetica", fett ? "bold" : "normal"); doc.setFontSize(gr); doc.setTextColor(...(farbe || tinte)); };
+  const platz = (h) => { if (y + h > UNTEN) { doc.addPage(); y = 24; } };
+  const zeilen = (t, b) => doc.splitTextToSize(rein(t), b);
+  const absatz = (t, x, b, h) => { for (const z of zeilen(t, b)) { platz(h); doc.text(z, x, y); y += h; } };
+  const titel = (t, farbe) => { stil(15, true); doc.setFillColor(...farbe); doc.roundedRect(L, y - 6.4, doc.getTextWidth(t) + 10, 9.2, 4.6, 4.6, "F"); doc.text(t, L + 5, y); y += 11; };
+  const unter = (t, h = 16) => { platz(h); y += 2; stil(11, true); doc.text(rein(t), L, y); y += 6.5; };
+
+  doc.setProperties({ title: "Ready for AI: Checkliste und Auswertung", creator: "Ready for AI" });
+  stil(24, true); doc.text("Ready for AI", L, y); y += 8;
+  stil(11, false, leise); absatz(["Checkliste und Auswertung", firma, bericht.datum].filter(Boolean).join(", "), L, B, 5.5); y += 9;
+
+  titel("Checkliste", blau);
+  for (const z of ZEITEN) {
+    const teil = bericht.checkliste.filter((c) => c.zeitrahmen === z);
+    if (!teil.length) continue;
+    unter(z, 30);
+    for (const c of teil) {
+      stil(11, true); const a = zeilen(c.aufgabe, B - 10);
+      stil(10, false); const w = c.warum ? zeilen(c.warum, B - 10) : [];
+      platz(a.length * 5.2 + w.length * 4.8 + 4);
+      doc.setDrawColor(...tinte); doc.setLineWidth(0.4); doc.roundedRect(L, y - 4, 5, 5, 0.8, 0.8, "S");
+      if (c.erledigt) { doc.setDrawColor(...tief); doc.setLineWidth(0.9); doc.line(L + 1, y - 1.4, L + 2.2, y - 0.1); doc.line(L + 2.2, y - 0.1, L + 4.2, y - 3); }
+      stil(11, true); for (const t of a) { doc.text(t, L + 10, y); y += 5.2; }
+      stil(10, false, leise); for (const t of w) { doc.text(t, L + 10, y); y += 4.8; }
+      y += 3.6;
+    }
+  }
+
+  doc.addPage(); y = 24; titel("Auswertung", blau);
+  stil(11); absatz(bericht.kurzauswertung, L, B, 5.6); y += 2;
+  for (const [t, liste] of [["Das läuft schon gut", bericht.staerken], ["Hier ist noch Arbeit nötig", bericht.luecken]]) {
+    if (!liste.length) continue;
+    unter(t);
+    for (const p of liste) { stil(10.5); const z = zeilen(p, B - 6); platz(z.length * 5.2); doc.text("•", L + 1, y); for (const s of z) { doc.text(s, L + 6, y); y += 5.2; } y += 1; }
+    y += 2;
+  }
+  unter("So haben wir Ihre Antworten gewertet", 30);
+  for (const b of erg.bereiche) {
+    stil(9.5, false, leise); const w = zeilen(b.begruendung || "", B - 38);
+    platz(7 + w.length * 4.6);
+    stil(10, true); doc.text(b.name, L, y);
+    doc.setFillColor(...grau); doc.roundedRect(L + 38, y - 3, 112, 3.4, 1.7, 1.7, "F");
+    if (b.anteil > 0) { doc.setFillColor(...tief); doc.roundedRect(L + 38, y - 3, Math.max(3.4, 112 * b.anteil), 3.4, 1.7, 1.7, "F"); }
+    doc.text(b.offen ? "offen" : Math.round(b.anteil * 100) + " %", L + B, y, { align: "right" }); y += 5.2;
+    stil(9.5, false, leise); for (const t of w) { doc.text(t, L + 38, y); y += 4.6; }
+    y += 2.6;
+  }
+
+  y += 8; platz(100); titel("Ihr Score", rosa);
+  stil(11); const st = zeilen(erg.stufentext, B - 16), h0 = 45 + st.length * 5.4;
+  stil(10); const of = erg.offen.length ? zeilen(offenText(erg.offen), B - 24) : [], h = h0 + (of.length ? of.length * 4.8 + 7 : 0);
+  doc.setDrawColor(...tinte); doc.setLineWidth(0.6); doc.roundedRect(L, y - 3, B, h, 4, 4, "S");
+  stil(48, true); const zahl = String(erg.score ?? "Offen"); doc.text(zahl, L + 8, y + 17); const bz = doc.getTextWidth(zahl);
+  if (erg.score !== null) { stil(13); doc.text("von 100", L + 12 + bz, y + 17); }
+  STUFEN.forEach((s, i) => {
+    const hier = s.name === erg.stufe, w = 37.5, x = L + 8 + i * 39;
+    doc.setFillColor(...(hier ? blau : [238, 236, 221])); doc.roundedRect(x, y + 23, w, 8.5, 2, 2, "F");
+    stil(10, hier); doc.text(s.name, x + w / 2, y + 28.6, { align: "center" });
+  });
+  stil(11); st.forEach((t, i) => doc.text(t, L + 8, y + 39.5 + i * 5.4));
+  if (of.length) {
+    doc.setFillColor(...rosa); doc.roundedRect(L + 8, y + h0 - 7.5, B - 16, of.length * 4.8 + 5, 2, 2, "F");
+    stil(10); of.forEach((t, i) => doc.text(t, L + 12, y + h0 - 2 + i * 4.8));
+  }
+  y += h;
+
+  const seiten = doc.getNumberOfPages();
+  for (let i = 1; i <= seiten; i++) {
+    doc.setPage(i); stil(8, false, leise);
+    doc.text("Beruht auf eigenen Angaben, von einer KI bewertet. Keine Rechts- oder Datenschutzberatung.", L, 287);
+    doc.text(`Seite ${i} von ${seiten}`, L + B, 287, { align: "right" });
+  }
+  return doc;
+}
+for (const b of document.querySelectorAll(".pdf")) b.onclick = () => {
+  try { bauePdf().save("Ready for AI Auswertung.pdf"); } catch (e) { console.error(e); print(); }
+};
+</script>
+</body>
+</html>

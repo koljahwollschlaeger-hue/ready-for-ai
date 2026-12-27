@@ -1,0 +1,6 @@
+{
+  "name": "ready-for-ai",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" }
+}
